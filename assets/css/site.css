@@ -392,3 +392,7 @@ h4 { font-size: 17px; font-weight: 700; }
 @media (max-width: 560px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
 
 @media print { .header, .regbar, .wa-float, .footer, .band { display: none; } }
+
+/* WhatsApp switched off: buttons keep their look but are not links */
+a[aria-disabled="true"] { cursor: default; }
+a[aria-disabled="true"]:not(.btn):not(.wa-float) { text-decoration: underline; color: var(--blue); }

@@ -125,7 +125,7 @@ export function pospAbout() {
 
 <section class="section tint">
   <div class="wrap split">
-    <div><h2>Questions people ask</h2><p class="lead" style="margin-top:16px">Something else on your mind? ${SITE.whatsapp ? waText("Hi FulSecure, I have a question about the POSP programme.", 'Ask us on WhatsApp') : `Email us at <a href="mailto:${SITE.email}">${SITE.email}</a>`}.</p></div>
+    <div><h2>Questions people ask</h2><p class="lead" style="margin-top:16px">Something else on your mind? ${waText("Hi FulSecure, I have a question about the POSP programme.", 'Ask us on WhatsApp')} or email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></div>
     <div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('')}</div>
   </div>
 </section>
@@ -205,7 +205,7 @@ export function pospRegister() {
         <ul class="ticks"><li>PAN card</li><li>Aadhaar card</li><li>Photograph</li><li>Qualification certificate</li><li>Bank account details</li></ul>
       </div>
       <div class="block note"><p>Looking to buy insurance rather than sell it? Use the <a href="/contact-us/#enquiry">customer enquiry form</a> instead.</p></div>
-      <p class="small">Questions? Email <a href="mailto:${SITE.email}">${SITE.email}</a>${SITE.phoneHref ? ` or call ${tel()}` : ''}${SITE.whatsapp ? `, or ${waText("Hi FulSecure, I have a question about POSP registration.", 'WhatsApp us')}` : ''}.</p>
+      <p class="small">Questions? Email <a href="mailto:${SITE.email}">${SITE.email}</a>${SITE.phoneHref ? ` or call ${tel()}` : ''}, or ${waText("Hi FulSecure, I have a question about POSP registration.", 'WhatsApp us')}.</p>
     </aside>
   </div>
 </section>`;

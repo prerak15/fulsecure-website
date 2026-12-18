@@ -1,5 +1,5 @@
 import { SITE, waLink } from './site.mjs';
-import { esc, page, crumbs, ICON, PRIVATE, COMMERCIAL, productUrl, enquiryForm, tel, waBtn } from './layout.mjs';
+import { esc, page, crumbs, ICON, PRIVATE, COMMERCIAL, productUrl, enquiryForm, tel, waBtn, waText } from './layout.mjs';
 import { PRIVATE_GROUPS, PRIVATE_PRODUCTS } from './products-private.mjs';
 import { COMMERCIAL_GROUPS, COMMERCIAL_PRODUCTS } from './products-commercial.mjs';
 
@@ -315,7 +315,7 @@ export function contact() {
     <div>
       <ul class="contact-list">
         <li><h3>Phone</h3><p>${tel()}</p></li>
-        ${SITE.whatsapp ? `<li><h3>WhatsApp</h3><a href="${waLink('Hi FulSecure, I would like help with insurance.')}" target="_blank" rel="noopener">Chat with us on WhatsApp</a></li>` : ''}
+        <li><h3>WhatsApp</h3>${waText('Hi FulSecure, I would like help with insurance.', 'Chat with us on WhatsApp')}</li>
         <li><h3>Email</h3><a href="mailto:${SITE.email}">${SITE.email}</a></li>
         <li><h3>Office</h3><p>${esc(SITE.address)}</p><p class="small" style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('New Sodal Nagar, Jalandhar, Punjab 144001')}" target="_blank" rel="noopener">Open in Google Maps</a></p></li>
         <li><h3>Complaints</h3><p style="font-weight:400;font-size:17px">Not happy with our service? Write to our Grievance Officer, ${esc(SITE.grievanceOfficer)}. <a href="/grievance-redressal-policy/">How we handle complaints</a></p></li>

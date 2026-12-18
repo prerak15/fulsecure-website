@@ -24,7 +24,7 @@ npm run serve   # preview at http://localhost:4321
 | What to change | Where |
 | --- | --- |
 | Company details, phone, email, address | `src/site.mjs` |
-| Phone number (now `[to be added]`) and WhatsApp (now off) | `phone`, `phoneHref`, `whatsapp` in `src/site.mjs` |
+| Phone number (now `[to be added]`) and WhatsApp (buttons shown but not working) | `phone`, `phoneHref`, `whatsapp` in `src/site.mjs` |
 | Security headers (CSP, HSTS and others) | `vercel.json` |
 | Private Clients product content | `src/products-private.mjs` |
 | Commercial product content | `src/products-commercial.mjs` |

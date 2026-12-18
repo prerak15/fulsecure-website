@@ -19,7 +19,7 @@ export const SITE = {
   // to make it a clickable call link again.
   phone: '[to be added]',
   phoneHref: '',
-  // WhatsApp buttons and links appear only when this holds a number, e.g. '91XXXXXXXXXX'. Empty = no WhatsApp anywhere.
+  // WhatsApp number, e.g. '91XXXXXXXXXX'. Empty = WhatsApp buttons still show but do nothing when clicked.
   whatsapp: '',
   grievanceOfficer: 'Sumit Bhandari',
 

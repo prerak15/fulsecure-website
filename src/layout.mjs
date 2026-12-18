@@ -2,10 +2,11 @@ import { SITE, waLink } from './site.mjs';
 
 // Phone: a call link when a number is set, otherwise plain placeholder text.
 export const tel = () => (SITE.phoneHref ? `<a href="${SITE.phoneHref}">${esc(SITE.phone)}</a>` : esc(SITE.phone));
-// WhatsApp: rendered only when SITE.whatsapp is set.
-export const waBtn = (msg, label, cls = 'btn btn-wa') =>
-  SITE.whatsapp ? `<a class="${cls}" href="${waLink(msg)}" target="_blank" rel="noopener">${ICON.wa} ${label}</a>` : '';
-export const waText = (msg, label) => (SITE.whatsapp ? `<a href="${waLink(msg)}" target="_blank" rel="noopener">${label}</a>` : '');
+// WhatsApp: always shown. With SITE.whatsapp empty the buttons have no link and do nothing when clicked.
+export const waAttrs = (msg) =>
+  SITE.whatsapp ? `href="${waLink(msg)}" target="_blank" rel="noopener"` : 'role="link" aria-disabled="true" title="WhatsApp coming soon"';
+export const waBtn = (msg, label, cls = 'btn btn-wa') => `<a class="${cls}" ${waAttrs(msg)}>${ICON.wa} ${label}</a>`;
+export const waText = (msg, label) => `<a ${waAttrs(msg)}>${label}</a>`;
 // What the forms tell visitors as the way to reach FulSecure directly.
 export const contactHint = () => (SITE.phoneHref ? `call ${SITE.phone}` : `email ${SITE.email}`);
 import { PRIVATE_GROUPS, PRIVATE_PRODUCTS } from './products-private.mjs';
@@ -109,7 +110,7 @@ function footer() {
     </div>
   </div>
 </footer>
-${SITE.whatsapp ? `<a class="wa-float" href="${waLink('Hi FulSecure, I would like help with insurance.')}" target="_blank" rel="noopener">${ICON.wa}<span>WhatsApp us</span></a>` : ''}`;
+<a class="wa-float" ${waAttrs('Hi FulSecure, I would like help with insurance.')}>${ICON.wa}<span>WhatsApp us</span></a>`;
 }
 
 export function page({ path, title, description, body, schema }) {
