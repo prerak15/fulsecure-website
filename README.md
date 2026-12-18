@@ -38,4 +38,4 @@ Add these environment variables in Vercel under Project → Settings → Environ
 
 - `SITE_URL`: the live domain, for example `https://www.fulsecure.in`. Used for canonical links and the sitemap.
 - `FORM_ENDPOINT` (optional): a URL that accepts a JSON POST, such as Formspree or a Google Apps Script web app.
-  Without it, the enquiry and POSP forms open WhatsApp with the visitor's details filled in, addressed to the company number.
+  Without it, the forms send nothing anywhere: after checking the fields they tell the visitor that online forms are not switched on yet and give the phone number.

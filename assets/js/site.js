@@ -58,7 +58,6 @@
 
   /* ---------- Forms ---------- */
   var endpoint = (document.querySelector('meta[name="form-endpoint"]') || {}).content || '';
-  var wa = (document.querySelector('meta[name="whatsapp"]') || {}).content || '';
 
   function validate(form) {
     var first = null;
@@ -134,11 +133,11 @@
         return;
       }
 
-      // No endpoint configured: hand the details to WhatsApp so the enquiry still reaches the team.
-      var lines = Object.keys(data).filter(function (k) { return k !== 'Consent'; }).map(function (k) { return k + ': ' + data[k]; });
-      var text = 'New ' + data['Form'] + ' from the FulSecure website\n\n' + lines.join('\n');
-      window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-      finish('WhatsApp has opened with your details filled in. Press send there to share them with our team.');
+      // No endpoint configured: preview mode. Nothing leaves the browser.
+      form.reset();
+      finish('Online forms are not switched on yet, so your details were not sent anywhere. To reach FulSecure now, call 78378 30174.');
+      done.querySelector('h3').textContent = 'Not sent';
+      done.querySelector('.big-tick').hidden = true;
     });
   });
 

@@ -20,7 +20,7 @@ export const SITE = {
   whatsapp: '917837830174',
   grievanceOfficer: 'Sumit Bhandari',
 
-  // Where enquiry and POSP forms are sent. Leave empty to hand the details to WhatsApp instead.
+  // Where enquiry and POSP forms are sent. Leave empty and the forms send nothing: they only tell the visitor to call.
   // Works with any endpoint that accepts a JSON POST (Formspree, Google Apps Script, your CRM).
   formEndpoint: process.env.FORM_ENDPOINT || '',
 };
