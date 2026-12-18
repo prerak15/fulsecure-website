@@ -1,11 +1,21 @@
 {
   "name": "fulsecure-website",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "type": "module",
-  "description": "Static website for FulSecure Insurance Brokers Private Limited",
+  "description": "Website for FulSecure Insurance Brokers Private Limited",
   "scripts": {
-    "build": "node src/build.mjs",
-    "serve": "node src/serve.mjs"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p 4321"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

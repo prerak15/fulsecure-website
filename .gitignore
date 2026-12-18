@@ -1,5 +1,8 @@
-site/
 node_modules/
+.next/
+out/
 .DS_Store
 .claude/
 .vercel
+*.tsbuildinfo
+next-env.d.ts
