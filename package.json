@@ -1,0 +1,11 @@
+{
+  "name": "fulsecure-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static website for FulSecure Insurance Brokers Private Limited",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "serve": "node src/serve.mjs"
+  }
+}

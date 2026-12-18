@@ -1,0 +1,29 @@
+// Company facts used on every page. Source: FulSecure letterhead and IRDAI registration details.
+// Change a value here and run `npm run build` to update the whole site.
+
+export const SITE = {
+  // Set SITE_URL when building for the live domain, e.g. SITE_URL=https://www.fulsecure.in npm run build
+  url: (process.env.SITE_URL || 'https://www.example.com').replace(/\/$/, ''),
+
+  name: 'FulSecure Insurance Brokers Private Limited',
+  short: 'FulSecure',
+  tagline: '360° Security ka Sahi Tick',
+  category: 'Direct Broker (Life & General)',
+  regNo: '1203',
+  licenceDate: '6 November 2026',
+  cin: 'U66220PB2026PTC066747',
+  address: 'Property ID: PT-1013-768711, (BII-365/SL), New Sodal Nagar, Jalandhar, Punjab 144001',
+  addressLines: ['BII-365/SL, New Sodal Nagar', 'Jalandhar, Punjab 144001'],
+  email: 'fulsecureinsurancebrokers@gmail.com',
+  phone: '78378 30174',
+  phoneHref: 'tel:+917837830174',
+  whatsapp: '917837830174',
+  grievanceOfficer: 'Sumit Bhandari',
+
+  // Where enquiry and POSP forms are sent. Leave empty to hand the details to WhatsApp instead.
+  // Works with any endpoint that accepts a JSON POST (Formspree, Google Apps Script, your CRM).
+  formEndpoint: process.env.FORM_ENDPOINT || '',
+};
+
+export const waLink = (text) =>
+  `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
