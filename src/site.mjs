@@ -15,9 +15,12 @@ export const SITE = {
   address: 'Property ID: PT-1013-768711, (BII-365/SL), New Sodal Nagar, Jalandhar, Punjab 144001',
   addressLines: ['BII-365/SL, New Sodal Nagar', 'Jalandhar, Punjab 144001'],
   email: 'fulsecureinsurancebrokers@gmail.com',
-  phone: '78378 30174',
-  phoneHref: 'tel:+917837830174',
-  whatsapp: '917837830174',
+  // Phone is a placeholder until the client confirms the number. Set phoneHref (e.g. 'tel:+91XXXXXXXXXX')
+  // to make it a clickable call link again.
+  phone: '[to be added]',
+  phoneHref: '',
+  // WhatsApp buttons and links appear only when this holds a number, e.g. '91XXXXXXXXXX'. Empty = no WhatsApp anywhere.
+  whatsapp: '',
   grievanceOfficer: 'Sumit Bhandari',
 
   // Where enquiry and POSP forms are sent. Leave empty and the forms send nothing: they only tell the visitor to call.

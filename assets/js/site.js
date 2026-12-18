@@ -58,6 +58,7 @@
 
   /* ---------- Forms ---------- */
   var endpoint = (document.querySelector('meta[name="form-endpoint"]') || {}).content || '';
+  var hint = (document.querySelector('meta[name="contact-hint"]') || {}).content || '';
 
   function validate(form) {
     var first = null;
@@ -128,14 +129,14 @@
           finish();
         }).catch(function () {
           btn.disabled = false;
-          status.textContent = 'This could not be sent. Check your connection and try again, or call us on 78378 30174.';
+          status.textContent = 'This could not be sent. Check your connection and try again' + (hint ? ', or ' + hint : '') + '.';
         });
         return;
       }
 
       // No endpoint configured: preview mode. Nothing leaves the browser.
       form.reset();
-      finish('Online forms are not switched on yet, so your details were not sent anywhere. To reach FulSecure now, call 78378 30174.');
+      finish('Online forms are not switched on yet, so your details were not sent anywhere.' + (hint ? ' To reach FulSecure now, ' + hint + '.' : ''));
       done.querySelector('h3').textContent = 'Not sent';
       done.querySelector('.big-tick').hidden = true;
     });

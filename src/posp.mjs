@@ -1,7 +1,7 @@
 // POSP (Point of Sales Person) section: /posp/ (programme) and /posp/register/ (registration form).
 // Content adapted from the client's about-posp draft.
 import { SITE, waLink } from './site.mjs';
-import { esc, page, crumbs, ICON, field } from './layout.mjs';
+import { esc, page, crumbs, ICON, field, tel, waBtn, waText } from './layout.mjs';
 
 const STATES = ['Punjab', 'Haryana', 'Himachal Pradesh', 'Chandigarh', 'Delhi', 'Jammu and Kashmir', 'Rajasthan', 'Uttar Pradesh', 'Uttarakhand',
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh',
@@ -31,7 +31,7 @@ export function pospAbout() {
       ${crumbs([['Home', '/'], ['Become a POSP']])}
       <h1>Become a POSP with FulSecure</h1>
       <p class="lead">Earn by selling simple insurance products from several insurers, with training, certification and support from a licensed broker. No fixed hours, no prior experience needed.</p>
-      <div class="btn-row"><a class="btn btn-green" href="/posp/register/">Register as POSP</a><a class="btn btn-wa" href="${waLink("Hi FulSecure, I'm interested in the POSP programme.")}" target="_blank" rel="noopener">${ICON.wa} Ask on WhatsApp</a></div>
+      <div class="btn-row"><a class="btn btn-green" href="/posp/register/">Register as POSP</a>${waBtn("Hi FulSecure, I'm interested in the POSP programme.", 'Ask on WhatsApp')}</div>
     </div>
     <ul class="ticks">
       <li>Appointed by an IRDAI-licensed broker, not tied to one insurer</li>
@@ -125,7 +125,7 @@ export function pospAbout() {
 
 <section class="section tint">
   <div class="wrap split">
-    <div><h2>Questions people ask</h2><p class="lead" style="margin-top:16px">Something else on your mind? <a href="${waLink("Hi FulSecure, I have a question about the POSP programme.")}" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p></div>
+    <div><h2>Questions people ask</h2><p class="lead" style="margin-top:16px">Something else on your mind? ${SITE.whatsapp ? waText("Hi FulSecure, I have a question about the POSP programme.", 'Ask us on WhatsApp') : `Email us at <a href="mailto:${SITE.email}">${SITE.email}</a>`}.</p></div>
     <div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('')}</div>
   </div>
 </section>
@@ -205,7 +205,7 @@ export function pospRegister() {
         <ul class="ticks"><li>PAN card</li><li>Aadhaar card</li><li>Photograph</li><li>Qualification certificate</li><li>Bank account details</li></ul>
       </div>
       <div class="block note"><p>Looking to buy insurance rather than sell it? Use the <a href="/contact-us/#enquiry">customer enquiry form</a> instead.</p></div>
-      <p class="small">Questions? Call <a href="${SITE.phoneHref}">${SITE.phone}</a> or <a href="${waLink("Hi FulSecure, I have a question about POSP registration.")}" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+      <p class="small">Questions? Email <a href="mailto:${SITE.email}">${SITE.email}</a>${SITE.phoneHref ? ` or call ${tel()}` : ''}${SITE.whatsapp ? `, or ${waText("Hi FulSecure, I have a question about POSP registration.", 'WhatsApp us')}` : ''}.</p>
     </aside>
   </div>
 </section>`;

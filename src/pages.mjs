@@ -1,5 +1,5 @@
 import { SITE, waLink } from './site.mjs';
-import { esc, page, crumbs, ICON, PRIVATE, COMMERCIAL, productUrl, enquiryForm } from './layout.mjs';
+import { esc, page, crumbs, ICON, PRIVATE, COMMERCIAL, productUrl, enquiryForm, tel, waBtn } from './layout.mjs';
 import { PRIVATE_GROUPS, PRIVATE_PRODUCTS } from './products-private.mjs';
 import { COMMERCIAL_GROUPS, COMMERCIAL_PRODUCTS } from './products-commercial.mjs';
 
@@ -89,7 +89,7 @@ export function home() {
       <p class="lead">FulSecure is an IRDAI-licensed insurance broker based in Jalandhar. We compare plans from several insurers, place the cover that fits, and stand with you when you claim.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/contact-us/#enquiry">Get a free quote</a>
-        <a class="btn btn-wa" href="${waLink('Hi FulSecure, I would like a quote.')}" target="_blank" rel="noopener">${ICON.wa} Chat on WhatsApp</a>
+        ${waBtn('Hi FulSecure, I would like a quote.', 'Chat on WhatsApp')}
       </div>
       <div class="hero-facts">
         <div><strong>Life and general</strong>Direct broker licence</div>
@@ -203,7 +203,7 @@ export function hub(key) {
     ${crumbs([['Home', '/'], [h.name]])}
     <h1>${esc(h.title)}</h1>
     <p class="lead">${esc(h.lead)}</p>
-    <div class="btn-row"><a class="btn btn-primary" href="/contact-us/#enquiry">Get a free quote</a><a class="btn btn-wa" href="${waLink(`Hi FulSecure, I need help with ${h.name.toLowerCase()} insurance.`)}" target="_blank" rel="noopener">${ICON.wa} Chat on WhatsApp</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="/contact-us/#enquiry">Get a free quote</a>${waBtn(`Hi FulSecure, I need help with ${h.name.toLowerCase()} insurance.`, 'Chat on WhatsApp')}</div>
   </div>
 </section>
 <section class="section"><div class="wrap">${groups}</div></section>
@@ -227,7 +227,7 @@ export function product(key, p) {
     ${crumbs([['Home', '/'], [h.name, `/${key}/`], [p.name]])}
     <h1>${esc(p.name)}</h1>
     <p class="lead">${esc(p.short)}</p>
-    <div class="btn-row"><a class="btn btn-primary" href="#quote">Get a quote</a><a class="btn btn-wa" href="${waLink(`Hi FulSecure, I would like a quote for ${p.name}.`)}" target="_blank" rel="noopener">${ICON.wa} Ask on WhatsApp</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="#quote">Get a quote</a>${waBtn(`Hi FulSecure, I would like a quote for ${p.name}.`, 'Ask on WhatsApp')}</div>
   </div>
 </section>
 <section class="section">
@@ -307,15 +307,15 @@ export function contact() {
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Contact us']])}
     <h1>Talk to an advisor</h1>
-    <p class="lead">Call, WhatsApp or send the form. We reply within one working day, Monday to Saturday.</p>
+    <p class="lead">Email us or visit our office in Jalandhar. We reply within one working day, Monday to Saturday.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap split">
     <div>
       <ul class="contact-list">
-        <li><h3>Phone</h3><a href="${SITE.phoneHref}">${SITE.phone}</a></li>
-        <li><h3>WhatsApp</h3><a href="${waLink('Hi FulSecure, I would like help with insurance.')}" target="_blank" rel="noopener">Chat with us on WhatsApp</a></li>
+        <li><h3>Phone</h3><p>${tel()}</p></li>
+        ${SITE.whatsapp ? `<li><h3>WhatsApp</h3><a href="${waLink('Hi FulSecure, I would like help with insurance.')}" target="_blank" rel="noopener">Chat with us on WhatsApp</a></li>` : ''}
         <li><h3>Email</h3><a href="mailto:${SITE.email}">${SITE.email}</a></li>
         <li><h3>Office</h3><p>${esc(SITE.address)}</p><p class="small" style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('New Sodal Nagar, Jalandhar, Punjab 144001')}" target="_blank" rel="noopener">Open in Google Maps</a></p></li>
         <li><h3>Complaints</h3><p style="font-weight:400;font-size:17px">Not happy with our service? Write to our Grievance Officer, ${esc(SITE.grievanceOfficer)}. <a href="/grievance-redressal-policy/">How we handle complaints</a></p></li>
@@ -325,7 +325,7 @@ export function contact() {
     ${enquiryForm({ id: 'enquiry' })}
   </div>
 </section>`;
-  return page({ path: '/contact-us/', title: 'Contact us', description: `Contact FulSecure Insurance Brokers, Jalandhar. Call ${SITE.phone}, WhatsApp or send an enquiry for a free insurance quote.`, body });
+  return page({ path: '/contact-us/', title: 'Contact us', description: 'Contact FulSecure Insurance Brokers, Jalandhar, for a free insurance quote or help with a claim.', body });
 }
 
 /* ======================= CAREER ======================= */
@@ -369,12 +369,12 @@ export function claims() {
     ${crumbs([['Home', '/'], ['Claim advocacy']])}
     <h1>When you claim, we sit on your side of the table.</h1>
     <p class="lead">A claim is where insurance proves its worth. As your broker, we prepare it, present it and follow it until you are paid fairly.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="${SITE.phoneHref}">${ICON.phone} Call ${SITE.phone}</a><a class="btn btn-wa" href="${waLink('Hi FulSecure, I need help with a claim.')}" target="_blank" rel="noopener">${ICON.wa} Report a claim on WhatsApp</a></div>
+    <div class="btn-row">${SITE.phoneHref ? `<a class="btn btn-primary" href="${SITE.phoneHref}">${ICON.phone} Call ${SITE.phone}</a>` : `<a class="btn btn-primary" href="mailto:${SITE.email}?subject=${encodeURIComponent('Claim support')}">Email us about a claim</a>`}${waBtn('Hi FulSecure, I need help with a claim.', 'Report a claim on WhatsApp')}</div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="sec-head"><h2>What happens when you call us</h2></div>
+    <div class="sec-head"><h2>What happens when you report a claim</h2></div>
     <ol class="flow">
       <li><h3>Intimation</h3><p>Tell us as soon as something happens. We notify the insurer the same day and give you a claim number.</p></li>
       <li><h3>Documents and survey</h3><p>You get a checklist of exactly what is needed. For large losses, we attend the surveyor's visit with you.</p></li>
@@ -442,7 +442,7 @@ export function privacy() {
 <h2>Security</h2>
 <p>We use reasonable technical and organisational measures to protect your data against loss, misuse and unauthorised access.</p>
 <h2>Contact</h2>
-<p>Questions about this policy: ${esc(SITE.grievanceOfficer)}, Grievance Officer, ${esc(SITE.address)}. Email <a href="mailto:${SITE.email}">${SITE.email}</a>, phone <a href="${SITE.phoneHref}">${SITE.phone}</a>.</p>`);
+<p>Questions about this policy: ${esc(SITE.grievanceOfficer)}, Grievance Officer, ${esc(SITE.address)}. Email <a href="mailto:${SITE.email}">${SITE.email}</a>, phone ${tel()}.</p>`);
 }
 
 export function disclaimer() {
@@ -468,7 +468,7 @@ export function grievance() {
 <ul>
 <li><strong>Grievance Officer:</strong> ${esc(SITE.grievanceOfficer)}</li>
 <li><strong>Email:</strong> <a href="mailto:${SITE.email}">${SITE.email}</a></li>
-<li><strong>Phone:</strong> <a href="${SITE.phoneHref}">${SITE.phone}</a> (Monday to Saturday, 10 am to 6 pm)</li>
+<li><strong>Phone:</strong> ${tel()}</li>
 <li><strong>Post:</strong> ${esc(SITE.name)}, ${esc(SITE.address)}</li>
 </ul>
 <h2>What we will do</h2>

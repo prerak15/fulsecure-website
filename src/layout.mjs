@@ -1,4 +1,13 @@
 import { SITE, waLink } from './site.mjs';
+
+// Phone: a call link when a number is set, otherwise plain placeholder text.
+export const tel = () => (SITE.phoneHref ? `<a href="${SITE.phoneHref}">${esc(SITE.phone)}</a>` : esc(SITE.phone));
+// WhatsApp: rendered only when SITE.whatsapp is set.
+export const waBtn = (msg, label, cls = 'btn btn-wa') =>
+  SITE.whatsapp ? `<a class="${cls}" href="${waLink(msg)}" target="_blank" rel="noopener">${ICON.wa} ${label}</a>` : '';
+export const waText = (msg, label) => (SITE.whatsapp ? `<a href="${waLink(msg)}" target="_blank" rel="noopener">${label}</a>` : '');
+// What the forms tell visitors as the way to reach FulSecure directly.
+export const contactHint = () => (SITE.phoneHref ? `call ${SITE.phone}` : `email ${SITE.email}`);
 import { PRIVATE_GROUPS, PRIVATE_PRODUCTS } from './products-private.mjs';
 import { COMMERCIAL_GROUPS, COMMERCIAL_PRODUCTS } from './products-commercial.mjs';
 
@@ -30,7 +39,7 @@ function header(path) {
 <a class="skip" href="#main">Skip to content</a>
 <div class="regbar"><div class="wrap">
   <span>IRDAI ${esc(SITE.category)} — Registration No. ${SITE.regNo}</span>
-  <span class="contacts"><a href="${SITE.phoneHref}">${SITE.phone}</a><a href="mailto:${SITE.email}">${SITE.email}</a></span>
+  <span class="contacts">${SITE.phoneHref ? tel() : ""}<a href="mailto:${SITE.email}">${SITE.email}</a></span>
 </div></div>
 <header class="header">
   <div class="wrap header-in">
@@ -93,14 +102,14 @@ function footer() {
       ${esc(SITE.category)} — IRDAI Registration No. ${SITE.regNo}, granted ${SITE.licenceDate}<br>
       CIN: ${SITE.cin}<br>
       Registered office: ${esc(SITE.address)}<br>
-      Email: <a href="mailto:${SITE.email}">${SITE.email}</a> &nbsp;|&nbsp; Phone: <a href="${SITE.phoneHref}">${SITE.phone}</a> &nbsp;|&nbsp; Grievance Officer: ${esc(SITE.grievanceOfficer)}</p>
+      Email: <a href="mailto:${SITE.email}">${SITE.email}</a> &nbsp;|&nbsp; Phone: ${tel()} &nbsp;|&nbsp; Grievance Officer: ${esc(SITE.grievanceOfficer)}</p>
       <p>Insurance is the subject matter of solicitation. FulSecure is an insurance broker and does not underwrite risk or act as an insurer. Product information is a summary; read the policy wording and sales brochure carefully before concluding a sale.</p>
       <p>IRDAI is not involved in activities like selling insurance policies, announcing bonus or investment of premiums. Public receiving such phone calls are requested to lodge a police complaint.</p>
       <p>© <span data-year>${new Date().getFullYear()}</span> ${esc(SITE.name)}. All rights reserved.</p>
     </div>
   </div>
 </footer>
-<a class="wa-float" href="${waLink('Hi FulSecure, I would like help with insurance.')}" target="_blank" rel="noopener">${ICON.wa}<span>WhatsApp us</span></a>`;
+${SITE.whatsapp ? `<a class="wa-float" href="${waLink('Hi FulSecure, I would like help with insurance.')}" target="_blank" rel="noopener">${ICON.wa}<span>WhatsApp us</span></a>` : ''}`;
 }
 
 export function page({ path, title, description, body, schema }) {
@@ -108,7 +117,7 @@ export function page({ path, title, description, body, schema }) {
   const fullTitle = path === '/' ? `${SITE.short} Insurance Brokers | ${SITE.tagline}` : `${title} | FulSecure Insurance Brokers`;
   const org = {
     '@context': 'https://schema.org', '@type': 'InsuranceAgency', name: SITE.name, url: SITE.url + '/',
-    logo: SITE.url + '/assets/img/fulsecure-logo.jpg', email: SITE.email, telephone: '+91 ' + SITE.phone,
+    logo: SITE.url + '/assets/img/fulsecure-logo.jpg', email: SITE.email, ...(SITE.phoneHref ? { telephone: SITE.phoneHref.replace('tel:', '') } : {}),
     address: { '@type': 'PostalAddress', streetAddress: 'BII-365/SL, New Sodal Nagar', addressLocality: 'Jalandhar', addressRegion: 'Punjab', postalCode: '144001', addressCountry: 'IN' },
   };
   return `<!DOCTYPE html>
@@ -126,7 +135,7 @@ export function page({ path, title, description, body, schema }) {
 <meta property="og:image" content="${SITE.url}/assets/img/fulsecure-logo.jpg">
 <meta name="theme-color" content="#0C2F57">
 <meta name="form-endpoint" content="${esc(SITE.formEndpoint)}">
-<meta name="whatsapp" content="${SITE.whatsapp}">
+<meta name="contact-hint" content="${esc(contactHint())}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
