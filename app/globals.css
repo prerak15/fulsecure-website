@@ -306,7 +306,7 @@ a[aria-disabled="true"]:not(.btn):not(.wa-float) { text-decoration: underline; c
 .title-ic svg { width: 46%; height: 46%; }
 
 /* ---------- Product page (a policy schedule) ---------- */
-.pnav { position: sticky; top: 72px; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); }
+.pnav { position: sticky; top: 72px; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
 .pnav ul { list-style: none; margin: 0; padding: 10px 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .pnav a { position: relative; display: block; padding: 8px 14px; border-radius: 99px; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .pnav a:hover { color: var(--ink); }

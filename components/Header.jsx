@@ -58,15 +58,21 @@ export default function Header({ menus }) {
         <nav className="nav" aria-label="Main" ref={navRef}>
           {menus.map((m) => (
             <div className="nav-item" key={m.key}>
-              <button
-                type="button"
+              {/* A real link so search engines (and new-tab clicks) reach the hub; a plain click opens the menu. */}
+              <Link
                 className={`nav-link${pathname.startsWith(`/${m.key}/`) ? ' current' : ''}`}
+                href={`/${m.key}/`}
                 aria-expanded={open === m.key}
                 aria-controls={`mega-${m.key}`}
-                onClick={() => setOpen(open === m.key ? null : m.key)}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  setOpen(open === m.key ? null : m.key);
+                }}
+                onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } }}
               >
                 {m.name} <ChevronDown aria-hidden="true" />
-              </button>
+              </Link>
               <AnimatePresence>
                 {open === m.key && (
                   <motion.div

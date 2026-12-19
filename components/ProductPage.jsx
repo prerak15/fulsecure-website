@@ -51,7 +51,7 @@ export default function ProductPage({ hubKey, slug }) {
             <div className="block" id="for-who"><h2>Who it is for</h2><ul className="ticks">{p.forWho.map((c) => <li key={c}>{c}</li>)}</ul></div>
             <div className="block" id="not-covered"><h2>What is usually not covered</h2><ul className="crosses">{p.notCovered.map((c) => <li key={c}>{c}</li>)}</ul></div>
             {p.note && <div className="block note"><p>{p.note}</p></div>}
-            <div className="block" id="how-we-help"><h2>How FulSecure helps</h2><div className="help-grid">{h.help.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div></div>
+            <div className="block" id="how-we-help"><h2>How FulSecure helps</h2><div className="help-grid">{h.help.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div><p style={{ marginTop: 22 }}><Link href="/claim-advocacy/">How we handle claims</Link></p></div>
             <div className="block">
               <h2>Related covers</h2>
               <ul className="related">

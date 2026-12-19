@@ -18,6 +18,8 @@ const DIAL = [
   ['Cyber', 'commercial', 'cyber-crime-insurance'],
 ].map(([label, hub, slug]) => ({ label, href: productUrl(hub, slug), name: HUBS[hub].map[slug].name, short: HUBS[hub].map[slug].short, icon: ICONS[slug] }));
 
+export const metadata = { alternates: { canonical: '/' } };
+
 export default function Home() {
   return (
     <>
