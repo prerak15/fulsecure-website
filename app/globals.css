@@ -115,12 +115,12 @@ a[aria-disabled="true"]:not(.btn):not(.wa-float) { text-decoration: underline; c
 .nav-link.current { box-shadow: inset 0 -3px 0 var(--green); border-radius: 0; }
 .nav-link svg { width: 14px; height: 14px; transition: transform .2s; }
 .nav-link[aria-expanded="true"] svg { transform: rotate(180deg); }
-.nav-item { position: relative; }
 .header-cta { display: flex; gap: 10px; }
 .header-cta .btn { min-height: 44px; padding: 9px 16px; font-size: 15px; }
 
+/* Centred on the header, not on its button: the buttons sit too far left for a panel this wide. */
 .mega {
-  position: absolute; top: calc(100% + 12px); left: 50%; width: min(900px, 92vw);
+  position: absolute; top: calc(100% - 4px); left: 50%; width: min(900px, 92vw);
   background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg);
   box-shadow: 0 30px 60px -28px rgba(15,51,64,.45); padding: 26px 28px 20px; overflow: hidden;
 }
