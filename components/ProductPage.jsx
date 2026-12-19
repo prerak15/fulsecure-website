@@ -61,8 +61,10 @@ export default function ProductPage({ hubKey, slug }) {
             </div>
             <p className="fineprint">Cover, exclusions, waiting periods and premiums differ between insurers and plans. This page is a summary to help you understand the product. Read the policy wording and sales brochure before you buy.</p>
           </div>
-          <aside>
-            <EnquiryForm id="quote" endpoint={FORM_ENDPOINT} hint={contactHint} coverNames={COVER_NAMES} heading={`Get a quote for ${p.name}`} intro="Share a few details and an advisor will call you with options from several insurers." product={p.name} oneCol />
+          <aside id="quote">
+            <div className="quote-stick">
+              <EnquiryForm endpoint={FORM_ENDPOINT} hint={contactHint} coverNames={COVER_NAMES} heading={`Get a quote for ${p.name}`} intro="Share a few details and an advisor will call you with options from several insurers." product={p.name} oneCol />
+            </div>
           </aside>
         </div>
       </section>
