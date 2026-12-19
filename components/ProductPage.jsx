@@ -67,6 +67,7 @@ export default function ProductPage({ hubKey, slug }) {
         <div className="wrap product-body">
           <div>
             <div className="block measure"><p className="lead" style={{ color: 'var(--text)' }}>{p.intro}</p></div>
+            {p.alert && <div className="block note">{p.alert.map((t) => <p key={t}><strong>{t}</strong></p>)}</div>}
             <div className="block" id="covers"><h2>What it covers</h2><ul className="ticks">{p.covers.map((c) => <li key={c}>{c}</li>)}</ul></div>
             {p.compare && <CompareTable {...p.compare} />}
             <div className="block" id="for-who"><h2>Who it is for</h2><ul className="ticks">{p.forWho.map((c) => <li key={c}>{c}</li>)}</ul></div>
@@ -80,6 +81,12 @@ export default function ProductPage({ hubKey, slug }) {
                 <li><Link href={`/${hubKey}/`}>All {h.name} covers</Link></li>
               </ul>
             </div>
+            {p.disclosures && (
+              <div className="block disclosures">
+                <h2>{p.disclosures.title}</h2>
+                {p.disclosures.groups.map(([title, items]) => <div key={title}><h3>{title}</h3><ul>{items.map((t) => <li key={t}>{t}</li>)}</ul></div>)}
+              </div>
+            )}
             <p className="fineprint">{p.fineprint || DEFAULT_FINEPRINT}</p>
           </div>
           <aside id="quote">

@@ -328,6 +328,9 @@ a[aria-disabled="true"]:not(.btn):not(.wa-float) { text-decoration: underline; c
 .help-grid div { padding-top: 14px; border-top: 2px solid var(--green); }
 .help-grid h3 { font-size: 17px; margin-bottom: 6px; }
 .help-grid p { font-size: 15.5px; color: var(--muted); }
+.disclosures h3 { font-size: 17px; margin: 20px 0 8px; }
+.disclosures ul { margin: 0; padding-left: 20px; font-size: 15.5px; color: var(--muted); }
+.disclosures li { margin-bottom: 6px; }
 .fineprint { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
 .related { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .related a { display: inline-block; padding: 9px 16px; border: 1.5px solid var(--line); border-radius: 99px; text-decoration: none; color: var(--ink); font-size: 15px; font-weight: 600; }
