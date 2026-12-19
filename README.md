@@ -28,7 +28,7 @@ npm run start   # serve the production build, http://localhost:4321
 | What to change | Where |
 | --- | --- |
 | Company details, email, address | `lib/site.js` |
-| Phone number (now `[to be added]`) and WhatsApp (buttons shown but not working) | `phone`, `phoneHref`, `whatsapp` in `lib/site.js` |
+| Phone number and WhatsApp number | `phone`, `phoneHref`, `whatsapp` in `lib/site.js` |
 | Private Clients product content | `lib/products-private.js` |
 | Commercial product content | `lib/products-commercial.js` |
 | Product icons and menu groupings | `lib/catalog.js` |

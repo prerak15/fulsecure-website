@@ -34,7 +34,7 @@ export default function Privacy() {
       <h2>Security</h2>
       <p>We use reasonable technical and organisational measures to protect your data against loss, misuse and unauthorised access.</p>
       <h2>Contact</h2>
-      <p>Questions about this policy: {SITE.grievanceOfficer}, Grievance Officer, {SITE.address}. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, phone <Phone site={SITE} />.</p>
+      <p>Questions about this policy: {SITE.grievanceOfficer}, {SITE.grievanceTitle}, {SITE.address}. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, phone <Phone site={SITE} />.</p>
     </LegalPage>
   );
 }

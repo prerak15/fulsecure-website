@@ -19,7 +19,7 @@ export default function Footer() {
           <div className="foot-grid">
             <div className="foot-brand">
               <img src="/fulsecure-logo.jpg" alt="FulSecure" width={440} height={149} loading="lazy" />
-              <p>An IRDAI-licensed insurance broker in Jalandhar. We compare insurers, place your cover and stay with you through every claim.</p>
+              <p>An IRDAI-licensed insurance broker. We compare insurers, place your cover and stay with you through every claim.</p>
             </div>
             <div>
               <h3>Private Clients</h3>
@@ -61,7 +61,7 @@ export default function Footer() {
               {SITE.category}. IRDAI Registration No. {SITE.regNo}, granted {SITE.licenceDate}.<br />
               CIN: {SITE.cin}<br />
               Registered office: {SITE.address}<br />
-              Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>&nbsp; | &nbsp;Phone: <Phone />&nbsp; | &nbsp;Grievance Officer: {SITE.grievanceOfficer}
+              Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>&nbsp; | &nbsp;Phone: <Phone />&nbsp; | &nbsp;{SITE.grievanceTitle}: {SITE.grievanceOfficer}
             </p>
             <p>Insurance is the subject matter of solicitation. FulSecure is an insurance broker and does not underwrite risk or act as an insurer. Product information is a summary; read the policy wording and sales brochure carefully before concluding a sale.</p>
             <p>IRDAI is not involved in activities like selling insurance policies, announcing bonus or investment of premiums. Public receiving such phone calls are requested to lodge a police complaint.</p>

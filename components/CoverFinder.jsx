@@ -93,7 +93,7 @@ export default function CoverFinder({ covers, audienceFilter = true, headingLeve
       </div>
 
       <p className="finder-count" aria-live="polite">
-        {shown.length === covers.length ? `${covers.length} covers` : `${shown.length} of ${covers.length} covers`}
+        {!query ? 'Cover Type' : shown.length === 0 ? 'No matching cover types' : `${shown.length} matching cover type${shown.length === 1 ? '' : 's'}`}
       </p>
 
       {groups.length === 0 ? (

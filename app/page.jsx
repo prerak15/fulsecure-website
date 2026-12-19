@@ -25,7 +25,7 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div>
             <h1>Every side of your life and business, covered right.</h1>
-            <p className="lead">FulSecure is an IRDAI-licensed insurance broker in Jalandhar. We compare plans from several insurers, place the cover that fits, and stand with you when you claim.</p>
+            <p className="lead">FulSecure is an IRDAI-licensed insurance broker. We compare plans from several insurers, place the cover that fits, and stand with you when you claim.</p>
             <div className="btn-row">
               <Link className="btn btn-sarson" href="/contact-us/#enquiry">Get a free quote</Link>
               <WaButton message="Hi FulSecure, I would like a quote.">Chat on WhatsApp</WaButton>
@@ -40,7 +40,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2>Find your cover</h2>
-            <p className="lead">39 kinds of insurance for families and businesses. Search in your own words.</p>
+            <p className="lead">Many kinds of insurance for families and businesses. Search in your own words.</p>
           </div>
           <CoverFinder covers={ALL_COVERS} />
         </div>

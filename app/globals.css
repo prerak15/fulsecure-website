@@ -1,5 +1,9 @@
 /* FulSecure — design tokens and styles. See DESIGN.md for the reasoning. */
 
+/* Archivo draws an unusual ampersand, so "&" alone comes from a plain system face. Where none of these exist, Archivo's is used. */
+@font-face { font-family: 'Plain Ampersand'; font-weight: 100 549; unicode-range: U+26; src: local('Arial'), local('ArialMT'), local('Roboto'), local('Liberation Sans'); }
+@font-face { font-family: 'Plain Ampersand'; font-weight: 550 900; unicode-range: U+26; src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'), local('Liberation Sans Bold'); }
+
 :root {
   /* From the logo's gradient tick: sarson (mustard-lime) -> leaf -> azure, on petrol. See DESIGN.md pass 3. */
   --ink: #0F3340;        /* petrol */
@@ -20,7 +24,7 @@
   --ring: conic-gradient(from 0deg, #D3E14B, #8CC63F 20%, #3A9D4E 38%, #1F8A9E 56%, #1F6FD1 72%, #5FA8E8 86%, #D3E14B);
   --danger: #B3261E;
 
-  --font: var(--font-archivo), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font: 'Plain Ampersand', var(--font-archivo), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --wide: "wdth" 118;
   --maxw: 1200px;
   --gutter: clamp(18px, 4vw, 40px);
@@ -94,14 +98,13 @@ a[aria-disabled="true"]:not(.btn):not(.wa-float) { text-decoration: underline; c
 .regbar strong { color: #fff; font-weight: 650; }
 @media (max-width: 720px) { .regbar a, .regbar .cat { display: none; } }
 
-/* ---------- Header ---------- */
+/* ---------- Header ----------
+   The height must not change on scroll: that shortens the page, which moves the scroll position back and makes the header flicker. */
 .header { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
 .header.scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 24px -20px rgba(15,51,64,.5); }
-.header-in { display: flex; align-items: center; gap: 22px; height: 78px; transition: height .2s var(--ease); }
-.header.scrolled .header-in { height: 66px; }
+.header-in { display: flex; align-items: center; gap: 22px; height: 72px; }
 .logo { display: block; flex-shrink: 0; }
-.logo img { height: 52px; width: auto; mix-blend-mode: multiply; transition: height .2s var(--ease); }
-.header.scrolled .logo img { height: 44px; }
+.logo img { height: 48px; width: auto; }
 .nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .nav-link {
   display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-radius: var(--r-sm);
@@ -141,8 +144,8 @@ a[aria-disabled="true"]:not(.btn):not(.wa-float) { text-decoration: underline; c
 @media (max-width: 980px) {
   .nav, .header-cta { display: none; }
   .burger { display: grid; }
-  .header-in, .header.scrolled .header-in { height: 66px; }
-  .logo img, .header.scrolled .logo img { height: 44px; }
+  .header-in { height: 66px; }
+  .logo img { height: 44px; }
   .mobile-nav { display: block; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); max-height: calc(100dvh - 100px); overflow-y: auto; }
   .mobile-nav .wrap { padding-top: 6px; padding-bottom: 22px; }
   .m-row { display: flex; width: 100%; justify-content: space-between; align-items: center; padding: 15px 2px; font: 600 17px/1.2 var(--font); color: var(--ink); text-decoration: none; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; }
@@ -276,16 +279,18 @@ a[aria-disabled="true"]:not(.btn):not(.wa-float) { text-decoration: underline; c
 }
 
 /* ---------- Licence, set as the certificate it is ---------- */
-.licence { max-width: 760px; margin: 0 auto; text-align: center; background: #fff; border: 2px solid var(--ink); border-radius: var(--r-lg); padding: clamp(28px, 4vw, 48px); position: relative; }
-.licence::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--line); border-radius: 12px; pointer-events: none; }
-.licence .seal { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: var(--green) center / 26px no-repeat; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E"); }
-.licence h2 { font-size: clamp(22px, 2.6vw, 30px); }
-.licence .sub { color: var(--muted); margin: 8px 0 24px; }
-.licence dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 24px; margin: 0; text-align: left; border-top: 1px solid var(--line); padding-top: 22px; }
-.licence dt { font-size: 14px; color: var(--muted); }
-.licence dd { margin: 2px 0 0; font-weight: 650; color: var(--ink); }
+.licence { max-width: 900px; margin: 0 auto; background: #fff; border: 2px solid var(--ink); border-radius: var(--r-lg); padding: clamp(22px, 2.6vw, 30px) clamp(22px, 3vw, 36px); position: relative; }
+.licence::before { content: ''; position: absolute; inset: 6px; border: 1px solid var(--line); border-radius: 13px; pointer-events: none; }
+.licence-head { display: flex; align-items: center; gap: 14px; }
+.licence .seal { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--green) center / 21px no-repeat; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E"); }
+.licence h2 { font-size: clamp(20px, 2.2vw, 25px); }
+.licence .sub { color: var(--muted); font-size: 15px; line-height: 1.45; margin: 2px 0 0; }
+.licence dl { display: grid; grid-template-columns: .8fr 1.35fr 1fr; gap: 12px 24px; margin: 16px 0 0; border-top: 1px solid var(--line); padding-top: 16px; font-size: 16px; line-height: 1.45; }
+.licence dt { font-size: 13.5px; color: var(--muted); }
+.licence dd { margin: 0; font-weight: 650; color: var(--ink); overflow-wrap: anywhere; }
+.licence .two { grid-column: span 2; }
 .licence .full { grid-column: 1 / -1; }
-@media (max-width: 640px) { .licence dl { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .licence dl { grid-template-columns: 1fr 1fr; } .licence .two, .licence .cin { grid-column: 1 / -1; } }
 
 /* ---------- Inner page hero ---------- */
 .page-hero { background: var(--mist); padding: clamp(30px, 5vw, 60px) 0 clamp(38px, 5vw, 60px); }
@@ -301,7 +306,7 @@ a[aria-disabled="true"]:not(.btn):not(.wa-float) { text-decoration: underline; c
 .title-ic svg { width: 46%; height: 46%; }
 
 /* ---------- Product page (a policy schedule) ---------- */
-.pnav { position: sticky; top: 66px; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); }
+.pnav { position: sticky; top: 72px; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); }
 .pnav ul { list-style: none; margin: 0; padding: 10px 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .pnav a { position: relative; display: block; padding: 8px 14px; border-radius: 99px; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .pnav a:hover { color: var(--ink); }
@@ -309,7 +314,7 @@ a[aria-disabled="true"]:not(.btn):not(.wa-float) { text-decoration: underline; c
 .pnav .pill-bg { position: absolute; inset: 0; border-radius: 99px; background: var(--ink); z-index: -1; }
 .pnav a span { position: relative; }
 .product-body { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(32px, 5vw, 64px); align-items: start; }
-.product-body > aside { position: sticky; top: 130px; }
+.product-body > aside { position: sticky; top: 136px; }
 .block { margin-bottom: 48px; }
 .block:last-child { margin-bottom: 0; }
 .block h2 { font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 18px; }

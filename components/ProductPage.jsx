@@ -16,7 +16,7 @@ export function productMetadata(hubKey, slug) {
   if (!p) return {};
   return {
     title: p.name,
-    description: `${p.short} Compare ${p.name.toLowerCase()} across insurers with FulSecure Insurance Brokers, Jalandhar.`,
+    description: `${p.short} Compare ${p.name.toLowerCase()} across insurers with FulSecure Insurance Brokers.`,
     alternates: { canonical: productUrl(hubKey, slug) },
   };
 }

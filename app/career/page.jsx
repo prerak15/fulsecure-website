@@ -4,14 +4,14 @@ import { SITE } from '@/lib/site';
 
 export const metadata = {
   title: 'Career',
-  description: 'Careers at FulSecure Insurance Brokers, Jalandhar: relationship managers, corporate sales, policy servicing and claims roles.',
+  description: 'Careers at FulSecure Insurance Brokers: relationship managers, corporate sales, policy servicing and claims roles.',
   alternates: { canonical: '/career/' },
 };
 
 export default function Career() {
   return (
     <>
-      <PageHero crumbs={[['Home', '/'], ['Career']]} title="Build a career in insurance broking" lead="We are a young broking firm in Jalandhar, growing our team in sales, servicing and claims. If you like solving problems for people, we would like to hear from you." />
+      <PageHero crumbs={[['Home', '/'], ['Career']]} title="Build a career in insurance broking" lead="We are a young broking firm, growing our team in sales, servicing and claims. If you like solving problems for people, we would like to hear from you." />
       <section className="section">
         <div className="wrap split">
           <div>

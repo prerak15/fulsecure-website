@@ -108,3 +108,9 @@ The v1 palette used the logo's letter colours flat: a corporate blue button next
   - The audience filter read "For individuals" and "For businesses" and wrapped onto two lines on phones. Shortened to "Individuals" and "Businesses".
   - Hid the browser's own clear (×) in the search box, which doubled up with ours.
 - Ideas for a later pass: a short needle sweep on page load to show the dial is interactive; logo artwork with a transparent background, so the header does not need `mix-blend-mode`.
+- Client remarks, December 2026:
+  - The header keeps one height (72px, 66px on mobile). Shrinking it on scroll shortened the page and caused a flicker loop near the top.
+  - "&" comes from a plain system face through `unicode-range`, because Archivo's ampersand looked like a different font.
+  - The licence block is now a compact, left-aligned certificate with the seal beside the heading.
+  - No cover counts on the site. The finder says "Cover Type" and gives a number only for search results.
+  - The tab icon is a vector tracing of the logo's tick emblem.

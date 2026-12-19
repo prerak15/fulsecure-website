@@ -8,9 +8,9 @@ export default function Grievance() {
     <LegalPage title="Grievance redressal policy">
       <p>We want every client to be treated fairly. If you are unhappy with our service, tell us and we will put it right.</p>
       <h2>How to raise a complaint</h2>
-      <p>Write to our Grievance Officer with your name, policy number (if any) and a short description of the problem.</p>
+      <p>Write to our {SITE.grievanceTitle} with your name, policy number (if any) and a short description of the problem.</p>
       <ul>
-        <li><strong>Grievance Officer:</strong> {SITE.grievanceOfficer}</li>
+        <li><strong>{SITE.grievanceTitle}:</strong> {SITE.grievanceOfficer}</li>
         <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         <li><strong>Phone:</strong> <Phone site={SITE} /></li>
         <li><strong>Post:</strong> {SITE.name}, {SITE.address}</li>

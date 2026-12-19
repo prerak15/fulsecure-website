@@ -10,7 +10,7 @@ const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `FulSecure Insurance Brokers | ${SITE.tagline}`, template: '%s | FulSecure Insurance Brokers' },
-  description: 'FulSecure Insurance Brokers is an IRDAI-licensed direct broker (life and general) in Jalandhar, Punjab. Compare car, health, life, travel and business insurance across insurers.',
+  description: 'FulSecure Insurance Brokers is an IRDAI-licensed direct broker (life and general). Compare car, health, life, travel and business insurance across insurers.',
   openGraph: { type: 'website', siteName: 'FulSecure Insurance Brokers', images: ['/fulsecure-logo.jpg'] },
 };
 

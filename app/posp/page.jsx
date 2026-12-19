@@ -60,7 +60,7 @@ export default function Posp() {
           </ul>
         </div>
         <div className="wrap" style={{ marginTop: 56 }}>
-          <h3 style={{ marginBottom: 16 }}>Broker POSP or insurer POSP?</h3>
+          <h3 style={{ marginBottom: 16 }}>Broker POSP or Insurer POSP?</h3>
           <div className="table-scroll">
             <table className="compare">
               <thead><tr><th scope="col"><span className="vh">Feature</span></th><th scope="col" className="us">FulSecure POSP</th><th scope="col">Insurer POSP</th></tr></thead>

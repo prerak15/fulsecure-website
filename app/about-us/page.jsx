@@ -4,14 +4,14 @@ import Licence from '@/components/Licence';
 
 export const metadata = {
   title: 'About us',
-  description: 'FulSecure Insurance Brokers Private Limited is an IRDAI-licensed direct broker (life and general), Registration No. 1203, based in Jalandhar, Punjab.',
+  description: 'FulSecure Insurance Brokers Private Limited is an IRDAI-licensed direct broker (life and general), Registration No. 1203.',
   alternates: { canonical: '/about-us/' },
 };
 
 export default function About() {
   return (
     <>
-      <PageHero crumbs={[['Home', '/'], ['About us']]} title="We are FulSecure, an insurance broker from Jalandhar." lead="FulSecure Insurance Brokers Private Limited is registered with IRDAI as a direct broker for life and general insurance. We advise individuals, families and businesses, and arrange their cover with the insurer that suits them best." />
+      <PageHero crumbs={[['Home', '/'], ['About us']]} title="We are FulSecure, an insurance broker." lead="FulSecure Insurance Brokers Private Limited is registered with IRDAI as a direct broker for life and general insurance. We advise individuals, families and businesses, and arrange their cover with the insurer that suits them best." />
       <section className="section">
         <div className="wrap split">
           <div className="measure">
