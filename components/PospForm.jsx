@@ -4,6 +4,7 @@ import { useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Field from './Field';
 import FormDone from './FormDone';
+import TrapField from './TrapField';
 import { RULES, submitForm } from '@/lib/forms';
 
 const STATES = ['Punjab', 'Haryana', 'Himachal Pradesh', 'Chandigarh', 'Delhi', 'Jammu and Kashmir', 'Rajasthan', 'Uttar Pradesh', 'Uttarakhand',
@@ -17,7 +18,7 @@ const LINES = ['General insurance (motor, health, travel, home)', 'Life insuranc
 const APPTS = ['No', 'Yes, with an insurer', 'Yes, with a broker or other intermediary'];
 
 const STEPS = ['About you', 'Your background', 'Review and confirm'];
-const EMPTY = { name: '', mobile: '', email: '', city: '', state: '', pin: '', qual: '', occ: '', exp: '', line: '', appt: '', ref: '', message: '', eligible: false, consent: false };
+const EMPTY = { name: '', mobile: '', email: '', city: '', state: '', pin: '', qual: '', occ: '', exp: '', line: '', appt: '', ref: '', message: '', trap: '', eligible: false, consent: false };
 
 const LABELS = {
   name: 'Name', mobile: 'Mobile', email: 'Email', city: 'City', state: 'State', pin: 'PIN code', qual: 'Qualification', occ: 'Occupation',
@@ -81,7 +82,7 @@ export default function PospForm({ endpoint, hint }) {
     if (first) { document.getElementById(`${uid}-${first}`)?.focus(); return; }
     if (step < 2) { go(step + 1); return; }
     setStatus('sending');
-    const data = { Form: 'POSP registration', Page: window.location.pathname };
+    const data = { Form: 'POSP registration', Page: window.location.pathname, Trap: v.trap };
     for (const k of Object.keys(LABELS)) if (v[k].trim()) data[LABELS[k]] = v[k].trim();
     data.Eligibility = 'Confirmed';
     const result = await submitForm(endpoint, data);
@@ -160,6 +161,7 @@ export default function PospForm({ endpoint, hint }) {
           </motion.div>
         </AnimatePresence>
 
+        <TrapField value={v.trap} onChange={set('trap')} />
         <div className="step-actions">
           {step > 0 && <button type="button" className="btn btn-line" onClick={() => go(step - 1)}>Back</button>}
           <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>

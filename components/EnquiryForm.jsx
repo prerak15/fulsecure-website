@@ -3,9 +3,10 @@
 import { useId, useState } from 'react';
 import Field from './Field';
 import FormDone from './FormDone';
+import TrapField from './TrapField';
 import { RULES, submitForm } from '@/lib/forms';
 
-const EMPTY = { name: '', mobile: '', city: '', email: '', cover: '', message: '', consent: false };
+const EMPTY = { name: '', mobile: '', city: '', email: '', cover: '', message: '', trap: '', consent: false };
 
 export default function EnquiryForm({
   endpoint, hint, coverNames,
@@ -45,7 +46,7 @@ export default function EnquiryForm({
       return;
     }
     setStatus('sending');
-    const data = { Form: 'Customer enquiry', Name: v.name.trim(), Mobile: v.mobile.trim(), City: v.city.trim(), Email: v.email.trim(), Cover: v.cover, Message: v.message.trim(), Page: window.location.pathname };
+    const data = { Form: 'Customer enquiry', Name: v.name.trim(), Mobile: v.mobile.trim(), City: v.city.trim(), Email: v.email.trim(), Cover: v.cover, Message: v.message.trim(), Page: window.location.pathname, Trap: v.trap };
     const result = await submitForm(endpoint, data);
     if (result !== 'error') setV({ ...EMPTY, cover: product });
     setStatus(result);
@@ -93,6 +94,7 @@ export default function EnquiryForm({
               <textarea {...f('message')} rows={3} />
             </Field>
           </div>
+          <TrapField value={v.trap} onChange={set('trap')} />
           <label className={`consent${errors.consent ? ' invalid' : ''}`}>
             <input type="checkbox" id={`${uid}-consent`} checked={v.consent} onChange={set('consent')} />
             <span>I agree that FulSecure Insurance Brokers may contact me by call, SMS, WhatsApp or email about my enquiry, even if my number is on the DND registry.</span>

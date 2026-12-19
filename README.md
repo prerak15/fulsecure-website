@@ -36,6 +36,7 @@ npm run start   # serve the production build, http://localhost:4321
 | Header, footer, dial, cover finder, forms | `components/` |
 | Colours, type and layout | `app/globals.css` (tokens at the top) |
 | Security headers (CSP, HSTS and others) | `next.config.mjs` |
+| Where form submissions go, and who gets the alerts | `google-apps-script/Code.gs` |
 | Design decisions and palette | `DESIGN.md` |
 
 ## Deploying on Vercel
@@ -44,7 +45,33 @@ Import the repository in Vercel. `vercel.json` selects the Next.js framework pre
 Add these environment variables in Vercel under Project → Settings → Environment Variables:
 
 - `SITE_URL`: the live domain, for example `https://www.fulsecure.in`. Used for canonical links and the sitemap.
-- `FORM_ENDPOINT` (optional): a URL that accepts a JSON POST, such as Formspree or a Google Apps Script web app.
-  Without it, the forms send nothing anywhere: after checking the fields they tell the visitor that online forms are not switched on yet and give the email address.
+- `FORM_ENDPOINT`: the Google Apps Script web app URL, ending in `/exec`. See "Website forms" below.
+  Without it, the forms send nothing anywhere: after checking the fields they tell the visitor that online forms are not switched on yet and give the phone number.
 
 Both are read at build time, so redeploy after changing them.
+
+## Website forms
+
+The enquiry and POSP forms send their data to a Google Apps Script web app. It saves each submission as a row in a Google Sheet and emails an alert to `ALERT_EMAIL`.
+
+### First-time setup
+
+Use a Google account that belongs to FulSecure. It will own the customer data, and the alerts are sent from it.
+
+1. Sign in to that account, create a blank Google Sheet and name it, for example, "FulSecure website leads".
+2. In the Sheet, open Extensions → Apps Script. Delete the sample code, paste in all of `google-apps-script/Code.gs` and save.
+3. Choose `setup` in the function list, click Run and approve the permissions. Google may warn that the app is unverified, because it is your own script: choose Advanced, then continue.
+   Two tabs appear in the Sheet and a test email goes to `ALERT_EMAIL`.
+4. Click Deploy → New deployment → Web app. Set "Execute as" to **Me** and "Who has access" to **Anyone**, then deploy.
+   "Anyone" lets website visitors submit the forms. It does not let them see the Sheet.
+5. Copy the web app URL ending in `/exec`. Opening it in a private window should show "FulSecure form receiver is running."
+6. In Vercel, add the URL as `FORM_ENDPOINT` and redeploy the site.
+7. Submit each form once on the live site, check the Sheet and the inbox, then delete the test rows.
+
+### Good to know
+
+- Share the Sheet only with people who should see customer details.
+- Do not rename the two tabs or move their columns. Staff can add columns to the right, such as "Status".
+- A filled hidden field marks a row "Possible spam". Those rows are saved, but no alert is sent.
+- A regular Gmail account can email 100 recipients a day. Past that, submissions are still saved, without an alert.
+- After changing the script, use Deploy → Manage deployments → Edit → New version. That keeps the same URL.
