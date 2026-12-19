@@ -5,10 +5,10 @@ The structure follows the Equirus Raghnall site map, without the reinsurance and
 
 Built with Next.js (App Router) and React. Every page is generated as static HTML at build time, and the interactive parts (dial, cover finder, menus, forms, FAQ) are hydrated with React.
 
-## Pages (51)
+## Pages (52)
 
 - Core: home, about us, contact us, career, claim advocacy
-- Private Clients hub and 15 product pages (`/private-clients/...`)
+- Private Clients hub and 16 product pages (`/private-clients/...`)
 - Commercial hub and 24 product pages (`/commercial/...`)
 - POSP programme (`/posp/`) and POSP registration form, in three steps (`/posp/register/`)
 - Privacy policy, disclaimer, grievance redressal policy
