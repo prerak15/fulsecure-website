@@ -133,7 +133,7 @@ export default function Posp() {
         <div className="wrap split">
           <div>
             <h2>Questions people ask</h2>
-            <p className="lead" style={{ marginTop: 16 }}>Something else on your mind? <WaText message="Hi FulSecure, I have a question about the POSP programme.">Ask us on WhatsApp</WaText> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+            <p className="lead" style={{ marginTop: 16 }}>Something else on your mind? <WaText message="Hi FulSecure, I have a question about the POSP programme.">Ask us on WhatsApp</WaText> or email <a href={`mailto:${SITE.pospEmail}`}>{SITE.pospEmail}</a>.</p>
           </div>
           <Faq items={FAQ} />
         </div>

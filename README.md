@@ -52,7 +52,7 @@ Both are read at build time, so redeploy after changing them.
 
 ## Website forms
 
-The enquiry and POSP forms send their data to a Google Apps Script web app. It saves each submission as a row in a Google Sheet and emails an alert to `ALERT_EMAIL`.
+The enquiry and POSP forms send their data to a Google Apps Script web app. It saves each submission as a row in a Google Sheet and emails an alert to the `alertEmail` set for that form: enquiries go to consult@fulsecure.com and POSP registrations to posp@fulsecure.com.
 
 ### First-time setup
 
@@ -61,7 +61,7 @@ Use a Google account that belongs to FulSecure. It will own the customer data, a
 1. Sign in to that account, create a blank Google Sheet and name it, for example, "FulSecure website leads".
 2. In the Sheet, open Extensions → Apps Script. Delete the sample code, paste in all of `google-apps-script/Code.gs` and save.
 3. Choose `setup` in the function list, click Run and approve the permissions. Google may warn that the app is unverified, because it is your own script: choose Advanced, then continue.
-   Two tabs appear in the Sheet and a test email goes to `ALERT_EMAIL`.
+   Two tabs appear in the Sheet and a test email goes to `DEFAULT_ALERT_EMAIL`.
 4. Click Deploy → New deployment → Web app. Set "Execute as" to **Me** and "Who has access" to **Anyone**, then deploy.
    "Anyone" lets website visitors submit the forms. It does not let them see the Sheet.
 5. Copy the web app URL ending in `/exec`. Opening it in a private window should show "FulSecure form receiver is running."

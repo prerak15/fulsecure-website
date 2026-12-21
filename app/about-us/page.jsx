@@ -16,7 +16,7 @@ export default function About() {
         <div className="wrap split">
           <div className="measure">
             <h2>Why we started</h2>
-            <p className="lead" style={{ marginTop: 16 }}>Most people in Punjab buy insurance from whoever sells it to them first: a bank, a dealer or an agent tied to one company.</p>
+            <p className="lead" style={{ marginTop: 16 }}>Most people buy insurance from whoever sells it to them first: a bank, a dealer or an agent tied to one company.</p>
             <p>That often means the wrong cover, a policy nobody explains, and no one to call when a claim gets stuck. We set up FulSecure to change that. As a broker we are not tied to any insurer. Our job is to understand what you need, find the right plan in the market and stay with you for as long as you hold it.</p>
             <p>Our tagline, <strong>360° Security ka Sahi Tick</strong>, is the promise: we look at everything you need to protect, and we make sure each part is ticked off correctly.</p>
           </div>

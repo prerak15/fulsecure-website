@@ -11,7 +11,7 @@ export default function Grievance() {
       <p>Write to our {SITE.grievanceTitle} with your name, policy number (if any) and a short description of the problem.</p>
       <ul>
         <li><strong>{SITE.grievanceTitle}:</strong> {SITE.grievanceOfficer}</li>
-        <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><strong>Email:</strong> <a href={`mailto:${SITE.grievanceEmail}`}>{SITE.grievanceEmail}</a></li>
         <li><strong>Phone:</strong> <Phone site={SITE} /></li>
         <li><strong>Post:</strong> {SITE.name}, {SITE.address}</li>
       </ul>

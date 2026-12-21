@@ -33,7 +33,7 @@ export default function Register() {
               <ul className="ticks"><li>PAN card</li><li>Aadhaar card</li><li>Photograph</li><li>Qualification certificate</li><li>Bank account details</li></ul>
             </div>
             <div className="block note"><p>Looking to buy insurance rather than sell it? Use the <Link href="/contact-us/#enquiry">customer enquiry form</Link> instead.</p></div>
-            <p className="small">Questions? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, or <WaText message="Hi FulSecure, I have a question about POSP registration.">WhatsApp us</WaText>.</p>
+            <p className="small">Questions? Email <a href={`mailto:${SITE.pospEmail}`}>{SITE.pospEmail}</a>, or <WaText message="Hi FulSecure, I have a question about POSP registration.">WhatsApp us</WaText>.</p>
           </aside>
         </div>
       </section>

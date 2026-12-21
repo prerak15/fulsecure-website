@@ -1,7 +1,7 @@
 // Saves website form submissions to this Google Sheet and emails an alert for each one.
 // This runs in Google, not in the website. Setup steps: README.md, "Website forms".
 
-const ALERT_EMAIL = 'Consult@fulsecure.com';
+const DEFAULT_ALERT_EMAIL = 'consult@fulsecure.com';
 const TIME_ZONE = 'Asia/Kolkata';
 const MAX_LENGTH = 2000;
 
@@ -11,10 +11,12 @@ const MAX_LENGTH = 2000;
 const FORMS = {
   'Customer enquiry': {
     tab: 'Enquiries',
+    alertEmail: 'consult@fulsecure.com',
     fields: ['Name', 'Mobile', 'City', 'Email', 'Cover', 'Message', 'Page'],
   },
   'POSP registration': {
     tab: 'POSP registrations',
+    alertEmail: 'posp@fulsecure.com',
     fields: ['Name', 'Mobile', 'Email', 'City', 'State', 'PIN code', 'Qualification', 'Occupation', 'Experience',
       'Wants to sell', 'Existing appointment', 'Referred by', 'Message', 'Eligibility', 'Page'],
   },
@@ -23,7 +25,7 @@ const FORMS = {
 // Run this once from the editor. It asks for permission, creates the tabs and sends a test email.
 function setup() {
   Object.keys(FORMS).forEach((name) => getTab(FORMS[name]));
-  MailApp.sendEmail(ALERT_EMAIL, 'FulSecure website forms: test email',
+  MailApp.sendEmail(DEFAULT_ALERT_EMAIL, 'FulSecure website forms: test email',
     'Form alerts are working. Submissions are saved here:\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
 }
 
@@ -79,7 +81,7 @@ function save(form, values, spam) {
 function sendAlert(formName, form, values, get) {
   const lines = form.fields.map((field, i) => field + ': ' + (values[i] || '-'));
   const message = {
-    to: ALERT_EMAIL,
+    to: form.alertEmail || DEFAULT_ALERT_EMAIL,
     subject: (formName + ': ' + get('Name')).replace(/\s+/g, ' ').slice(0, 150),
     body: lines.join('\n') + '\n\nAll submissions: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
     name: 'FulSecure website',

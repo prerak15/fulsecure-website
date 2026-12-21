@@ -6,7 +6,7 @@ export const metadata = { title: 'Privacy policy', description: 'How FulSecure I
 export default function Privacy() {
   return (
     <LegalPage title="Privacy policy">
-      <p className="updated">Last updated: 19 December 2026</p>
+      <p className="updated">Last updated: 21 December 2026</p>
       <p>{SITE.name} ("FulSecure", "we") respects your privacy. This policy explains what personal data we collect, why we collect it and how we protect it, in line with the Digital Personal Data Protection Act, 2023, the Information Technology Act, 2000 and IRDAI regulations.</p>
       <h2>What we collect</h2>
       <ul>
@@ -30,11 +30,11 @@ export default function Privacy() {
       <h2>How long we keep it</h2>
       <p>We keep policy and claim records for as long as IRDAI regulations require. Enquiries that do not lead to a policy are deleted when they are no longer needed.</p>
       <h2>Your rights</h2>
-      <p>You can ask to see, correct or delete your personal data, or withdraw consent, by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We will respond within the time set by law.</p>
+      <p>You can ask to see, correct or delete your personal data, or withdraw consent, by emailing <a href={`mailto:${SITE.privacyEmail}`}>{SITE.privacyEmail}</a>. We will respond within the time set by law.</p>
       <h2>Security</h2>
       <p>We use reasonable technical and organisational measures to protect your data against loss, misuse and unauthorised access.</p>
       <h2>Contact</h2>
-      <p>Questions about this policy: {SITE.grievanceOfficer}, {SITE.grievanceTitle}, {SITE.address}. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, phone <Phone site={SITE} />.</p>
+      <p>Questions about this policy: {SITE.grievanceOfficer}, {SITE.grievanceTitle}, {SITE.address}. Email <a href={`mailto:${SITE.grievanceEmail}`}>{SITE.grievanceEmail}</a>, phone <Phone site={SITE} />.</p>
     </LegalPage>
   );
 }

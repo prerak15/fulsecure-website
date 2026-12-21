@@ -26,7 +26,7 @@ export default function Career() {
           </div>
           <div className="form-panel">
             <h2>How to apply</h2>
-            <p className="intro">Email your CV to <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Job application: [role]')}`}>{SITE.email}</a> with the role you are applying for in the subject line. We reply to every application we can take forward.</p>
+            <p className="intro">Email your CV to <a href={`mailto:${SITE.careerEmail}?subject=${encodeURIComponent('Job application: [role]')}`}>{SITE.careerEmail}</a> with the role you are applying for in the subject line. We reply to every application we can take forward.</p>
             <p className="small">Looking to sell insurance part-time instead of a job? See the <Link href="/posp/">POSP programme</Link>.</p>
             <p className="small" style={{ marginTop: 12 }}>FulSecure never asks candidates for money at any stage of hiring. Report any such request to us.</p>
           </div>
